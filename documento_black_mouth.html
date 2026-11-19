@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Mouth Academy Coffee Shop - Arquitectura y Base de Datos</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 1.5cm;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #292524;
+            line-height: 1.5;
+            background: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        .cover {
+            text-align: center;
+            padding: 80px 20px 60px;
+            page-break-after: always;
+        }
+        .cover-badge {
+            display: inline-block;
+            background: #d97706;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        .cover h1 {
+            font-size: 32px;
+            color: #1c1917;
+            margin: 0 0 10px;
+            font-weight: 900;
+        }
+        .cover h2 {
+            font-size: 18px;
+            color: #78716c;
+            font-weight: 500;
+            margin: 0 0 40px;
+        }
+        .cover-box {
+            background: #f5f5f4;
+            border: 1px solid #e7e5e4;
+            border-radius: 12px;
+            padding: 24px;
+            max-width: 500px;
+            margin: 0 auto 40px;
+            text-align: left;
+            font-size: 14px;
+        }
+        .cover-box p {
+            margin: 8px 0;
+        }
+        .cover-box strong {
+            color: #1c1917;
+        }
+        .page-break {
+            page-break-after: always;
+        }
+        h2.section-title {
+            color: #78350f;
+            border-bottom: 2px solid #d97706;
+            padding-bottom: 8px;
+            margin-top: 30px;
+            font-size: 20px;
+        }
+        h3.subsection-title {
+            color: #1c1917;
+            margin-top: 20px;
+            font-size: 16px;
+        }
+        p {
+            font-size: 13px;
+            color: #44403c;
+        }
+        /* Tablas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 12px;
+        }
+        th, td {
+            border: 1px solid #e7e5e4;
+            padding: 8px 10px;
+            text-align: left;
+        }
+        th {
+            background: #f5f5f4;
+            color: #1c1917;
+            font-weight: 700;
+        }
+        tr:nth-child(even) {
+            background: #fafaf9;
+        }
+        .badge-pk {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 10px;
+        }
+        .badge-fk {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 10px;
+        }
+        /* Diagrama ER Visual con CSS Flex/Grid */
+        .diagram-container {
+            background: #1c1917;
+            border-radius: 12px;
+            padding: 20px;
+            color: white;
+            margin: 20px 0;
+        }
+        .diagram-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        .diagram-card {
+            background: #292524;
+            border: 1px solid #44403c;
+            border-radius: 8px;
+            overflow: hidden;
+            font-size: 11px;
+        }
+        .diagram-header {
+            background: #d97706;
+            color: white;
+            font-weight: bold;
+            padding: 6px 10px;
+            text-align: center;
+        }
+        .diagram-body {
+            padding: 8px 10px;
+        }
+        .diagram-body div {
+            padding: 2px 0;
+            border-bottom: 1px solid #3b3734;
+        }
+        .diagram-body div:last-child {
+            border-bottom: none;
+        }
+        /* Layout mockup */
+        .layout-mockup {
+            border: 2px solid #e7e5e4;
+            border-radius: 8px;
+            display: flex;
+            height: 180px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+        .layout-sidebar {
+            width: 25%;
+            background: #1c1917;
+            color: white;
+            padding: 10px;
+            font-size: 11px;
+        }
+        .layout-main {
+            flex: 1;
+            background: #f5f5f4;
+            display: flex;
+            flex-direction: column;
+        }
+        .layout-header {
+            background: white;
+            border-bottom: 1px solid #e7e5e4;
+            padding: 10px 15px;
+            font-size: 11px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+        .layout-content {
+            padding: 15px;
+            font-size: 11px;
+            color: #78716c;
+        }
+        .code-box {
+            background: #1c1917;
+            color: #fbbf24;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 11px;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PORTADA -->
+    <div class="cover">
+        <span class="cover-badge">Documento Técnico del Proyecto</span>
+        <h1>Black Mouth Academy Coffee Shop</h1>
+        <h2>Sistema Web en Laravel · Gestión de Comandas, Cafés, Mesas y Carta</h2>
+
+        <div class="cover-box">
+            <p><strong>📍 Negocio Real:</strong> Black Mouth Academy Coffee Shop</p>
+            <p><strong>🏛️ Ubicación:</strong> Plazuela de Burgos, Chachapoyas, Amazonas</p>
+            <p><strong>💻 Stack Tecnológico:</strong> Laravel 12 / 13, Blade, Tailwind CSS, SQLite/MySQL</p>
+            <p><strong>⚖️ Marco Tributario:</strong> Exoneración de IGV (Ley de la Amazonía N° 27037)</p>
+            <p><strong>👥 Equipo de Desarrollo:</strong> Estudiantes de Ingeniería de Sistemas</p>
+            <p><strong>📅 Fecha de Generación:</strong> Noviembre de 2026</p>
+        </div>
+        <p style="color: #a8a29e; font-size: 12px;">Desarrollado siguiendo las convenciones de Laravel y los estándares de evaluación universitaria.</p>
+    </div>
+
+    <!-- SECCIÓN 1: INTRODUCCIÓN Y ARQUITECTURA -->
+    <h2 class="section-title">1. Resumen Ejecutivo del Negocio</h2>
+    <p>
+        <strong>Black Mouth Academy Coffee Shop</strong> es una de las cafeterías de especialidad más prestigiosas de Chachapoyas (calificación ★ 4.9 en Google Maps). El negocio opera como laboratorio de barismo y cafetería abierta al público, comercializando cafés de origen de la región Amazonas (Rodríguez de Mendoza, Utcubamba), métodos de extracción (V60, Chemex, Aeropress), bebidas frías, pastelería artesanal y venta de café en grano en bolsas de 250g.
+    </p>
+    <p>
+        El sistema implementa el flujo comercial completo del local:
+    </p>
+    <ul>
+        <li><strong>Control de Productos:</strong> Catálogo clasificado por categorías con precios, descripciones de cata y disponibilidad.</li>
+        <li><strong>Control de Mesas:</strong> Monitoreo del estado en tiempo real (Salón Principal, Terraza Plazuela de Burgos y Barra Espresso).</li>
+        <li><strong>Gestión de Comandas / Pedidos:</strong> Módulo de barra para baristas que permite registrar comandas, especificar instrucciones de preparación (ej. <em>"sin azúcar"</em>, <em>"leche de avena"</em>) y cambiar estados de preparación hasta el cobro.</li>
+    </ul>
+
+    <!-- SECCIÓN 2: DIAGRAMA ENTIDAD - RELACIÓN (DER) -->
+    <h2 class="section-title">2. Diagrama Entidad - Relación (DER)</h2>
+    <p>
+        La base de datos está normalizada en 3ra Forma Normal (3FN), eliminando redundancias y estructurada según las convenciones oficiales de Laravel (nombres de tablas en plural minúsculas, claves primarias estándar <code>id</code> y claves foráneas <code>singular_id</code>).
+    </p>
+
+    <div class="diagram-container">
+        <div class="diagram-grid">
+            <!-- Tabla Categorias -->
+            <div class="diagram-card">
+                <div class="diagram-header">categorias</div>
+                <div class="diagram-body">
+                    <div><span class="badge-pk">PK</span> id: bigint</div>
+                    <div>nombre: varchar(255)</div>
+                    <div>icono: varchar(30)</div>
+                    <div>timestamps</div>
+                </div>
+            </div>
+
+            <!-- Tabla Productos -->
+            <div class="diagram-card">
+                <div class="diagram-header">productos</div>
+                <div class="diagram-body">
+                    <div><span class="badge-pk">PK</span> id: bigint</div>
+                    <div><span class="badge-fk">FK</span> categoria_id: bigint</div>
+                    <div>nombre: varchar(255)</div>
+                    <div>precio: decimal(8,2)</div>
+                    <div>disponible: boolean</div>
+                    <div>destacado: boolean</div>
+                    <div>timestamps</div>
+                </div>
+            </div>
+
+            <!-- Tabla Mesas -->
+            <div class="diagram-card">
+                <div class="diagram-header">mesas</div>
+                <div class="diagram-body">
+                    <div><span class="badge-pk">PK</span> id: bigint</div>
+                    <div>numero: varchar(20)</div>
+                    <div>capacidad: int</div>
+                    <div>ubicacion: varchar(50)</div>
+                    <div>estado: varchar(20)</div>
+                    <div>timestamps</div>
+                </div>
+            </div>
+
+            <!-- Tabla Pedidos -->
+            <div class="diagram-card">
+                <div class="diagram-header">pedidos</div>
+                <div class="diagram-body">
+                    <div><span class="badge-pk">PK</span> id: bigint</div>
+                    <div><span class="badge-fk">FK</span> mesa_id: bigint (null)</div>
+                    <div>cliente: varchar(255)</div>
+                    <div>tipo: varchar(30)</div>
+                    <div>metodo_pago: varchar(30)</div>
+                    <div>total: decimal(8,2)</div>
+                    <div>estado: varchar(30)</div>
+                    <div>timestamps</div>
+                </div>
+            </div>
+
+            <!-- Tabla Detalle Pedidos -->
+            <div class="diagram-card">
+                <div class="diagram-header">detalle_pedidos</div>
+                <div class="diagram-body">
+                    <div><span class="badge-pk">PK</span> id: bigint</div>
+                    <div><span class="badge-fk">FK</span> pedido_id: bigint</div>
+                    <div><span class="badge-fk">FK</span> producto_id: bigint</div>
+                    <div>cantidad: int</div>
+                    <div>precio_unitario: decimal</div>
+                    <div>subtotal: decimal</div>
+                    <div>instrucciones: varchar</div>
+                </div>
+            </div>
+
+            <!-- Tabla Users -->
+            <div class="diagram-card">
+                <div class="diagram-header">users</div>
+                <div class="diagram-body">
+                    <div><span class="badge-pk">PK</span> id: bigint</div>
+                    <div>name: varchar(255)</div>
+                    <div>email: varchar(255)</div>
+                    <div>password: varchar(255)</div>
+                    <div>rol: varchar(50)</div>
+                    <div>timestamps</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN 3: DICCIONARIO DE DATOS -->
+    <div class="page-break"></div>
+    <h2 class="section-title">3. Diccionario de Datos Oficial</h2>
+
+    <h3 class="subsection-title">3.1. Tabla: <code>categorias</code></h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Campo</th>
+                <th>Tipo</th>
+                <th>Clave</th>
+                <th>Descripción</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>id</code></td>
+                <td>BIGINT UNSIGNED</td>
+                <td><span class="badge-pk">PK</span></td>
+                <td>Identificador único autoincremental de la categoría.</td>
+            </tr>
+            <tr>
+                <td><code>nombre</code></td>
+                <td>VARCHAR(255)</td>
+                <td>-</td>
+                <td>Nombre comercial (ej. Espresso Bar, Filtrados, Pastelería).</td>
+            </tr>
+            <tr>
+                <td><code>icono</code></td>
+                <td>VARCHAR(30)</td>
+                <td>-</td>
+                <td>Emoji o ícono representativo (ej. ☕, 🥐, 🧊).</td>
+            </tr>
+            <tr>
+                <td><code>created_at / updated_at</code></td>
+                <td>TIMESTAMP</td>
+                <td>-</td>
+                <td>Auditoría de fecha y hora de creación y edición.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3 class="subsection-title">3.2. Tabla: <code>productos</code></h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Campo</th>
+                <th>Tipo</th>
+                <th>Clave</th>
+                <th>Descripción</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>id</code></td>
+                <td>BIGINT UNSIGNED</td>
+                <td><span class="badge-pk">PK</span></td>
+                <td>Identificador único autoincremental del producto.</td>
+            </tr>
+            <tr>
+                <td><code>categoria_id</code></td>
+                <td>BIGINT UNSIGNED</td>
+                <td><span class="badge-fk">FK</span></td>
+                <td>Relación con la tabla <code>categorias.id</code> (con cascadeOnDelete).</td>
+            </tr>
+            <tr>
+                <td><code>nombre</code></td>
+                <td>VARCHAR(255)</td>
+                <td>-</td>
+                <td>Nombre del café o plato (ej. Flat White Doble, V60 Geisha).</td>
+            </tr>
+            <tr>
+                <td><code>descripcion</code></td>
+                <td>TEXT</td>
+                <td>-</td>
+                <td>Notas de cata, ingredientes y origen del grano.</td>
+            </tr>
+            <tr>
+                <td><code>precio</code></td>
+                <td>DECIMAL(8,2)</td>
+                <td>-</td>
+                <td>Precio de venta en Soles (PEN).</td>
+            </tr>
+            <tr>
+                <td><code>disponible</code></td>
+                <td>BOOLEAN</td>
+                <td>-</td>
+                <td>Estado de stock (1 = Disponible para venta, 0 = Agotado).</td>
+            </tr>
+            <tr>
+                <td><code>destacado</code></td>
+                <td>BOOLEAN</td>
+                <td>-</td>
+                <td>Marca si es especialidad recomendada de la casa.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3 class="subsection-title">3.3. Tabla: <code>mesas</code></h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Campo</th>
+                <th>Tipo</th>
+                <th>Clave</th>
+                <th>Descripción</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>id</code></td>
+                <td>BIGINT UNSIGNED</td>
+                <td><span class="badge-pk">PK</span></td>
+                <td>Identificador de la mesa.</td>
+            </tr>
+            <tr>
+                <td><code>numero</code></td>
+                <td>VARCHAR(20)</td>
+                <td>UNIQUE</td>
+                <td>Identificación visible (Mesa 1, Mesa 2, Barra 1).</td>
+            </tr>
+            <tr>
+                <td><code>capacidad</code></td>
+                <td>INTEGER</td>
+                <td>-</td>
+                <td>Número de asientos / personas.</td>
+            </tr>
+            <tr>
+                <td><code>ubicacion</code></td>
+                <td>VARCHAR(50)</td>
+                <td>-</td>
+                <td>Zona del local (Salón Principal, Terraza Plazuela, Barra).</td>
+            </tr>
+            <tr>
+                <td><code>estado</code></td>
+                <td>VARCHAR(20)</td>
+                <td>-</td>
+                <td>Disponibilidad operativa (<code>libre</code>, <code>ocupada</code>).</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3 class="subsection-title">3.4. Tabla: <code>pedidos</code> y <code>detalle_pedidos</code></h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Campo</th>
+                <th>Tipo</th>
+                <th>Clave</th>
+                <th>Descripción</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>pedidos.mesa_id</code></td>
+                <td>BIGINT UNSIGNED</td>
+                <td><span class="badge-fk">FK</span></td>
+                <td>Mesa donde se consume (nullable para pedidos takeaway).</td>
+            </tr>
+            <tr>
+                <td><code>pedidos.metodo_pago</code></td>
+                <td>VARCHAR(30)</td>
+                <td>-</td>
+                <td>Medio de pago (<code>yape</code>, <code>plin</code>, <code>efectivo</code>, <code>tarjeta</code>).</td>
+            </tr>
+            <tr>
+                <td><code>pedidos.estado</code></td>
+                <td>VARCHAR(30)</td>
+                <td>-</td>
+                <td>Ciclo de vida: <code>pendiente</code> &rarr; <code>en_preparacion</code> &rarr; <code>entregado</code> &rarr; <code>pagado</code>.</td>
+            </tr>
+            <tr>
+                <td><code>detalle_pedidos.instrucciones</code></td>
+                <td>VARCHAR(255)</td>
+                <td>-</td>
+                <td>Personalización del barista (ej. <em>"leche de avena"</em>, <em>"doble shot"</em>).</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- SECCIÓN 4: ARQUITECTURA DE LAYOUTS Y VISTAS -->
+    <div class="page-break"></div>
+    <h2 class="section-title">4. Arquitectura de Layouts y Vistas en Blade</h2>
+    <p>
+        El sistema sigue el patrón de diseño por capas y herencia de plantillas de Blade que solicita la evaluación académica:
+    </p>
+
+    <!-- Representación Visual del Layout -->
+    <div class="layout-mockup">
+        <div class="layout-sidebar">
+            <strong style="color: #f59e0b;">☕ BLACK MOUTH</strong>
+            <p style="font-size: 9px; margin-top: 4px;">Academy Coffee</p>
+            <hr style="border-color: #3b3734; margin: 8px 0;">
+            <p>🏠 Inicio</p>
+            <p>☕ Productos / Cafés</p>
+            <p>🏷️ Categorías</p>
+            <p>🪑 Mesas</p>
+            <p>📋 Comandas</p>
+        </div>
+        <div class="layout-main">
+            <div class="layout-header">
+                <span>Black Mouth Coffee | @yield('subtitulo')</span>
+                <span style="background: #0284c7; color: white; padding: 2px 8px; border-radius: 4px; font-size: 10px;">@yield('boton-crear')</span>
+            </div>
+            <div class="layout-content">
+                <strong>@yield('contenido')</strong>
+                <p style="margin-top: 6px;">Renderizado dinámico de tablas, formularios con validación y modales de confirmación para eliminar.</p>
+            </div>
+        </div>
+    </div>
+
+    <h3 class="subsection-title">4.1. Mapeo de Controladores y Rutas RESTful</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Módulo</th>
+                <th>Controlador</th>
+                <th>Ruta Principal</th>
+                <th>Vistas Asociadas</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Inicio</strong></td>
+                <td><code>InicioController</code></td>
+                <td><code>GET /</code></td>
+                <td><code>resources/views/inicio.blade.php</code></td>
+            </tr>
+            <tr>
+                <td><strong>Categorías</strong></td>
+                <td><code>CategoriaController</code></td>
+                <td><code>/categorias</code></td>
+                <td><code>categorias.index</code>, <code>create</code>, <code>edit</code></td>
+            </tr>
+            <tr>
+                <td><strong>Productos</strong></td>
+                <td><code>ProductoController</code></td>
+                <td><code>/productos</code></td>
+                <td><code>productos.index</code>, <code>create</code>, <code>edit</code></td>
+            </tr>
+            <tr>
+                <td><strong>Mesas</strong></td>
+                <td><code>MesaController</code></td>
+                <td><code>/mesas</code></td>
+                <td><code>mesas.index</code>, <code>create</code>, <code>edit</code></td>
+            </tr>
+            <tr>
+                <td><strong>Comandas</strong></td>
+                <td><code>PedidoController</code></td>
+                <td><code>/pedidos</code></td>
+                <td><code>pedidos.index</code>, <code>pedidos.create</code></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- SECCIÓN 5: GUÍA DE DESPLIEGUE PARA EL EQUIPO -->
+    <h2 class="section-title">5. Guía de Instalación Rápida con Git (Para el Equipo)</h2>
+    <p>
+        Para que tus compañeros de grupo clonen y ejecuten el proyecto en sus computadoras sin errores, solo deben ejecutar la siguiente secuencia en su terminal:
+    </p>
+
+    <div class="code-box">
+# 1. Clonar el repositorio y entrar a la carpeta<br>
+cd veterinaria-app<br><br>
+# 2. Instalar dependencias de PHP y Node.js<br>
+composer install<br>
+npm install<br><br>
+# 3. Configurar variables de entorno y generar clave de app<br>
+cp .env.example .env<br>
+php artisan key:generate<br><br>
+# 4. Crear la base de datos y poblar los datos de Black Mouth Coffee<br>
+php artisan migrate --seed<br><br>
+# 5. Compilar assets y levantar el servidor local<br>
+npm run build<br>
+php artisan serve
+    </div>
+
+    <p style="margin-top: 15px; font-size: 12px; color: #166534; font-weight: bold;">
+        ✓ El proyecto abrirá en <code>http://127.0.0.1:8000</code> listo con todos los datos de demostración cargados.
+    </p>
+
+</body>
+</html>
