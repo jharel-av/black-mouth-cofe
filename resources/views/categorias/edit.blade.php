@@ -18,7 +18,7 @@
 
         <div class="flex flex-col">
             <label class="text-sm font-semibold text-stone-700 mb-1">Nombre de la Categoría *</label>
-            <input type="text" name="nombre" value="{{ $categoria->nombre }}" required class="border border-gray-300 rounded px-3 py-1.5 text-sm"/>
+            <input type="text" name="nombre" value="{{ $categoria->nombre }}" class="border border-gray-300 rounded px-3 py-1.5 text-sm"/>
         </div>
 
         <div class="flex flex-col">

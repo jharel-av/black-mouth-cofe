@@ -18,12 +18,12 @@
 
         <div class="flex flex-col">
             <label class="text-sm font-semibold text-stone-700 mb-1">Número o Nombre de Mesa *</label>
-            <input type="text" name="numero" value="{{ $mesa->numero }}" required class="border border-gray-300 rounded px-3 py-1.5 text-sm"/>
+            <input type="text" name="numero" value="{{ $mesa->numero }}" class="border border-gray-300 rounded px-3 py-1.5 text-sm"/>
         </div>
 
         <div class="flex flex-col">
             <label class="text-sm font-semibold text-stone-700 mb-1">Capacidad (Personas) *</label>
-            <input type="number" name="capacidad" value="{{ $mesa->capacidad }}" required class="border border-gray-300 rounded px-3 py-1.5 text-sm"/>
+            <input type="number" name="capacidad" value="{{ $mesa->capacidad }}" class="border border-gray-300 rounded px-3 py-1.5 text-sm"/>
         </div>
 
         <div class="flex flex-col">

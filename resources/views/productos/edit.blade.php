@@ -18,17 +18,17 @@
 
         <div class="flex flex-col col-span-2">
             <label class="text-sm font-semibold text-stone-700 mb-1">Nombre del Producto *</label>
-            <input type="text" name="nombre" value="{{ $producto->nombre }}" required class="border border-gray-300 rounded px-3 py-1.5 text-sm"/>
+            <input type="text" name="nombre" value="{{ $producto->nombre }}" class="border border-gray-300 rounded px-3 py-1.5 text-sm"/>
         </div>
 
         <div class="flex flex-col">
             <label class="text-sm font-semibold text-stone-700 mb-1">Precio (S/) *</label>
-            <input type="number" step="0.50" name="precio" value="{{ $producto->precio }}" required class="border border-gray-300 rounded px-3 py-1.5 text-sm"/>
+            <input type="number" step="0.50" name="precio" value="{{ $producto->precio }}" class="border border-gray-300 rounded px-3 py-1.5 text-sm"/>
         </div>
 
         <div class="flex flex-col">
             <label class="text-sm font-semibold text-stone-700 mb-1">Categoría *</label>
-            <select name="categoria_id" required class="border border-gray-300 rounded px-3 py-1.5 text-sm">
+            <select name="categoria_id" class="border border-gray-300 rounded px-3 py-1.5 text-sm">
                 @foreach($categorias as $cat)
                     <option value="{{ $cat->id }}" {{ $producto->categoria_id == $cat->id ? 'selected' : '' }}>
                         {{ $cat->icono }} {{ $cat->nombre }}

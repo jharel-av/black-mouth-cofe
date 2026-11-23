@@ -17,12 +17,12 @@
 
         <div class="flex flex-col">
             <label class="text-sm font-semibold text-stone-700 mb-1">Número o Nombre de Mesa *</label>
-            <input type="text" name="numero" required placeholder="Ej. Mesa 6" class="border border-gray-300 rounded px-3 py-1.5 text-sm"/>
+            <input type="text" name="numero" placeholder="Ej. Mesa 6" class="border border-gray-300 rounded px-3 py-1.5 text-sm"/>
         </div>
 
         <div class="flex flex-col">
             <label class="text-sm font-semibold text-stone-700 mb-1">Capacidad (Personas) *</label>
-            <input type="number" name="capacidad" value="4" required class="border border-gray-300 rounded px-3 py-1.5 text-sm"/>
+            <input type="number" name="capacidad" value="4" class="border border-gray-300 rounded px-3 py-1.5 text-sm"/>
         </div>
 
         <div class="flex flex-col">

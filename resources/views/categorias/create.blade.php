@@ -16,7 +16,7 @@
         @csrf
         <div class="flex flex-col">
             <label class="text-sm font-semibold text-stone-700 mb-1">Nombre de la Categoría *</label>
-            <input type="text" name="nombre" required placeholder="Ej. Filtrados de Especialidad" class="border border-gray-300 rounded px-3 py-1.5 text-sm"/>
+            <input type="text" name="nombre" placeholder="Ej. Filtrados de Especialidad" class="border border-gray-300 rounded px-3 py-1.5 text-sm"/>
         </div>
 
         <div class="flex flex-col">
