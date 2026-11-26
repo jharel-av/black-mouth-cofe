@@ -72,9 +72,9 @@ class PedidoController extends Controller
                 }
             }
 
-            return redirect()->route('pedidos')->with('correcto', 'Pedido registrado correctamente');
+            return redirect()->route('pedidos.index')->with('correcto', 'Pedido registrado correctamente');
         } catch (Exception $e) {
-            return redirect()->route('pedidos')->with('error', 'Error al registrar el pedido');
+            return redirect()->route('pedidos.index')->with('error', 'Error al registrar el pedido');
         }
     }
 
@@ -92,6 +92,6 @@ class PedidoController extends Controller
             $pedido->delete();
         }
 
-        return redirect()->route('pedidos')->with('correcto', 'Pedido eliminado correctamente');
+        return redirect()->route('pedidos.index')->with('correcto', 'Pedido eliminado correctamente');
     }
 }

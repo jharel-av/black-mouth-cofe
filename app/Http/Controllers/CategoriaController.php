@@ -28,9 +28,9 @@ class CategoriaController extends Controller
             $categoria->icono = $request->icono;
             $categoria->save();
 
-            return redirect()->route('categorias')->with('correcto', 'Categoría creada correctamente');
+            return redirect()->route('categorias.index')->with('correcto', 'Categoría creada correctamente');
         } catch (Exception $e) {
-            return redirect()->route('categorias')->with('error', 'Error al crear la categoría');
+            return redirect()->route('categorias.index')->with('error', 'Error al crear la categoría');
         }
     }
 
@@ -49,9 +49,9 @@ class CategoriaController extends Controller
             $categoria->icono = $request->icono;
             $categoria->save();
 
-            return redirect()->route('categorias')->with('correcto', 'Categoría actualizada correctamente');
+            return redirect()->route('categorias.index')->with('correcto', 'Categoría actualizada correctamente');
         } catch (Exception $e) {
-            return redirect()->route('categorias')->with('error', 'Error al actualizar la categoría');
+            return redirect()->route('categorias.index')->with('error', 'Error al actualizar la categoría');
         }
     }
 
@@ -60,6 +60,6 @@ class CategoriaController extends Controller
         $categoria = Categoria::find($id);
         $categoria->delete();
 
-        return redirect()->route('categorias')->with('correcto', 'Categoría eliminada correctamente');
+        return redirect()->route('categorias.index')->with('correcto', 'Categoría eliminada correctamente');
     }
 }

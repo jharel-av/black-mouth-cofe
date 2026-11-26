@@ -3,7 +3,7 @@
 @section('subtitulo', 'Editar Producto')
 
 @section('boton-crear')
-<a href="{{ route('productos') }}" class="bg-stone-600 text-white px-4 py-2 rounded hover:bg-stone-500 text-sm font-semibold">
+<a href="{{ route('productos.index') }}" class="bg-stone-600 text-white px-4 py-2 rounded hover:bg-stone-500 text-sm font-semibold">
     &larr; Regresar
 </a>
 @endsection

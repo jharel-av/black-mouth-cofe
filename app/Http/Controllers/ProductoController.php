@@ -35,9 +35,9 @@ class ProductoController extends Controller
             $producto->destacado = $request->has('destacado');
             $producto->save();
 
-            return redirect()->route('productos')->with('correcto', 'Producto creado correctamente');
+            return redirect()->route('productos.index')->with('correcto', 'Producto creado correctamente');
         } catch (Exception $e) {
-            return redirect()->route('productos')->with('error', 'Error al crear el producto');
+            return redirect()->route('productos.index')->with('error', 'Error al crear el producto');
         }
     }
 
@@ -61,9 +61,9 @@ class ProductoController extends Controller
             $producto->destacado = $request->has('destacado');
             $producto->save();
 
-            return redirect()->route('productos')->with('correcto', 'Producto actualizado correctamente');
+            return redirect()->route('productos.index')->with('correcto', 'Producto actualizado correctamente');
         } catch (Exception $e) {
-            return redirect()->route('productos')->with('error', 'Error al actualizar el producto');
+            return redirect()->route('productos.index')->with('error', 'Error al actualizar el producto');
         }
     }
 
@@ -72,6 +72,6 @@ class ProductoController extends Controller
         $producto = Producto::find($id);
         $producto->delete();
 
-        return redirect()->route('productos')->with('correcto', 'Producto eliminado correctamente');
+        return redirect()->route('productos.index')->with('correcto', 'Producto eliminado correctamente');
     }
 }

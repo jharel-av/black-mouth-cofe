@@ -30,9 +30,9 @@ class MesaController extends Controller
             $mesa->estado = $request->estado ?? 'libre';
             $mesa->save();
 
-            return redirect()->route('mesas')->with('correcto', 'Mesa registrada correctamente');
+            return redirect()->route('mesas.index')->with('correcto', 'Mesa registrada correctamente');
         } catch (Exception $e) {
-            return redirect()->route('mesas')->with('error', 'Error al registrar la mesa');
+            return redirect()->route('mesas.index')->with('error', 'Error al registrar la mesa');
         }
     }
 
@@ -53,9 +53,9 @@ class MesaController extends Controller
             $mesa->estado = $request->estado;
             $mesa->save();
 
-            return redirect()->route('mesas')->with('correcto', 'Mesa actualizada correctamente');
+            return redirect()->route('mesas.index')->with('correcto', 'Mesa actualizada correctamente');
         } catch (Exception $e) {
-            return redirect()->route('mesas')->with('error', 'Error al actualizar la mesa');
+            return redirect()->route('mesas.index')->with('error', 'Error al actualizar la mesa');
         }
     }
 
@@ -64,6 +64,6 @@ class MesaController extends Controller
         $mesa = Mesa::find($id);
         $mesa->delete();
 
-        return redirect()->route('mesas')->with('correcto', 'Mesa eliminada correctamente');
+        return redirect()->route('mesas.index')->with('correcto', 'Mesa eliminada correctamente');
     }
 }

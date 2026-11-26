@@ -27,7 +27,7 @@ class DashboardTest extends TestCase
             'icono' => '☕',
         ]);
 
-        $response->assertRedirect(route('categorias'));
+        $response->assertRedirect(route('categorias.index'));
         $this->assertDatabaseHas('categorias', [
             'nombre' => 'Espresso Bar',
         ]);
@@ -44,7 +44,7 @@ class DashboardTest extends TestCase
             'disponible' => '1',
         ]);
 
-        $response->assertRedirect(route('productos'));
+        $response->assertRedirect(route('productos.index'));
         $this->assertDatabaseHas('productos', [
             'nombre' => 'V60 Geisha',
             'precio' => 14.00,
@@ -60,7 +60,7 @@ class DashboardTest extends TestCase
             'estado' => 'libre',
         ]);
 
-        $response->assertRedirect(route('mesas'));
+        $response->assertRedirect(route('mesas.index'));
         $this->assertDatabaseHas('mesas', [
             'numero' => 'Mesa 1',
         ]);
@@ -86,7 +86,7 @@ class DashboardTest extends TestCase
             ],
         ]);
 
-        $response->assertRedirect(route('pedidos'));
+        $response->assertRedirect(route('pedidos.index'));
         $this->assertDatabaseHas('pedidos', [
             'cliente' => 'Carlos',
             'total' => 20.00,
