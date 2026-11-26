@@ -104,7 +104,7 @@
     <!-- Contenedor Principal -->
     <div class="flex-1 flex flex-col min-w-0 overflow-y-auto">
         <!-- Header Superior -->
-        <header class="h-16 bg-white border-b border-stone-200/80 px-4 sm:px-6 lg:px-8 flex items-center justify-between sticky top-0 z-30 shadow-2xs">
+        <header class="min-h-16 py-2 bg-white border-b border-stone-200/80 px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-30 shadow-2xs">
             <div class="flex items-center space-x-4">
                 <button 
                     @click="sidebarOpen = true" 

@@ -9,21 +9,21 @@
 @endsection
 
 @section('contenido')
-<div class="bg-white p-6 rounded-lg shadow-sm border border-stone-200 max-w-2xl">
+<div class="bg-white p-4 sm:p-6 rounded-lg shadow-sm border border-stone-200 w-full max-w-2xl">
     <h2 class="text-lg font-bold text-stone-900 mb-4">Registrar Comanda en Barra</h2>
 
     <form action="{{ route('pedidos.store') }}" method="post" class="space-y-4">
         @csrf
 
-        <div class="grid grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="flex flex-col">
                 <label class="text-sm font-semibold text-stone-700 mb-1">Nombre del Cliente</label>
-                <input type="text" name="cliente" placeholder="Ej. Juan Pérez" class="border border-gray-300 rounded px-3 py-1.5 text-sm"/>
+                <input type="text" name="cliente" placeholder="Ej. Juan Pérez" class="w-full border border-gray-300 rounded px-3 py-1.5 text-sm"/>
             </div>
 
             <div class="flex flex-col">
                 <label class="text-sm font-semibold text-stone-700 mb-1">Mesa</label>
-                <select name="mesa_id" class="border border-gray-300 rounded px-3 py-1.5 text-sm">
+                <select name="mesa_id" class="w-full border border-gray-300 rounded px-3 py-1.5 text-sm">
                     <option value="">Para llevar (Sin mesa)</option>
                     @foreach($mesas as $mesa)
                         <option value="{{ $mesa->id }}">{{ $mesa->numero }} ({{ $mesa->ubicacion }})</option>
@@ -32,10 +32,10 @@
             </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="flex flex-col">
                 <label class="text-sm font-semibold text-stone-700 mb-1">Tipo de Pedido</label>
-                <select name="tipo" class="border border-gray-300 rounded px-3 py-1.5 text-sm">
+                <select name="tipo" class="w-full border border-gray-300 rounded px-3 py-1.5 text-sm">
                     <option value="mesa">Consumo en Mesa</option>
                     <option value="para_llevar">Para Llevar (Takeaway)</option>
                 </select>
@@ -43,7 +43,7 @@
 
             <div class="flex flex-col">
                 <label class="text-sm font-semibold text-stone-700 mb-1">Método de Pago</label>
-                <select name="metodo_pago" class="border border-gray-300 rounded px-3 py-1.5 text-sm">
+                <select name="metodo_pago" class="w-full border border-gray-300 rounded px-3 py-1.5 text-sm">
                     <option value="yape">Yape / Plin</option>
                     <option value="efectivo">Efectivo</option>
                     <option value="tarjeta">Tarjeta (POS)</option>
@@ -55,15 +55,15 @@
             <label class="text-sm font-bold text-stone-900 block mb-2">Seleccionar Productos y Cafés:</label>
             <div class="space-y-2 border border-stone-200 p-3 rounded-lg bg-stone-50">
                 @foreach($productos as $idx => $prod)
-                    <div class="flex items-center justify-between text-sm py-1 border-b border-stone-200 last:border-b-0">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm py-2 border-b border-stone-200 last:border-b-0">
                         <div class="flex-1">
                             <span class="font-semibold text-stone-800">{{ $prod->nombre }}</span>
                             <span class="text-xs text-stone-500 font-mono"> — S/ {{ number_format($prod->precio, 2) }}</span>
                         </div>
                         <input type="hidden" name="productos[{{ $idx }}][producto_id]" value="{{ $prod->id }}">
-                        <div class="flex items-center space-x-2">
-                            <input type="number" name="productos[{{ $idx }}][cantidad]" min="0" value="0" placeholder="Cant." class="w-16 border border-gray-300 rounded px-2 py-1 text-xs text-center"/>
-                            <input type="text" name="productos[{{ $idx }}][instrucciones]" placeholder="Nota (ej. sin azúcar)" class="w-40 border border-gray-300 rounded px-2 py-1 text-xs"/>
+                        <div class="flex items-center gap-2 w-full sm:w-auto">
+                            <input type="number" name="productos[{{ $idx }}][cantidad]" min="0" value="0" placeholder="Cant." class="w-20 shrink-0 border border-gray-300 rounded px-2 py-1 text-xs text-center"/>
+                            <input type="text" name="productos[{{ $idx }}][instrucciones]" placeholder="Nota (ej. sin azúcar)" class="flex-1 sm:w-44 border border-gray-300 rounded px-2 py-1 text-xs"/>
                         </div>
                     </div>
                 @endforeach
@@ -72,11 +72,11 @@
 
         <div class="flex flex-col">
             <label class="text-sm font-semibold text-stone-700 mb-1">Notas Generales de la Comanda</label>
-            <textarea name="notas" rows="2" placeholder="Observaciones adicionales..." class="border border-gray-300 rounded px-3 py-1.5 text-sm"></textarea>
+            <textarea name="notas" rows="2" placeholder="Observaciones adicionales..." class="w-full border border-gray-300 rounded px-3 py-1.5 text-sm"></textarea>
         </div>
 
         <div class="pt-2">
-            <button type="submit" class="bg-blue-700 text-white px-5 py-2 rounded hover:bg-blue-600 text-sm font-bold">
+            <button type="submit" class="w-full sm:w-auto bg-blue-700 text-white px-5 py-2 rounded hover:bg-blue-600 text-sm font-bold">
                 Guardar y Enviar a Barra
             </button>
         </div>
