@@ -5,12 +5,20 @@ namespace Tests\Feature;
 use App\Models\Categoria;
 use App\Models\Mesa;
 use App\Models\Producto;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class DashboardTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actingAs(User::factory()->create());
+    }
 
     public function test_inicio_page_loads_correctly(): void
     {

@@ -51,22 +51,77 @@
             </div>
         </div>
 
-        <div class="pt-2">
+        <div
+            class="pt-2"
+            x-data="{
+                productos: @json($productos),
+                productoSeleccionado: '',
+                productosSeleccionados: [],
+                agregarProducto() {
+                    if (!this.productoSeleccionado) return;
+                    const prod = this.productos.find(p => p.id == this.productoSeleccionado);
+                    if (!prod) return;
+                    const existente = this.productosSeleccionados.find(i => i.producto_id == prod.id);
+                    if (existente) {
+                        existente.cantidad++;
+                    } else {
+                        this.productosSeleccionados.push({
+                            producto_id: prod.id,
+                            nombre: prod.nombre,
+                            precio: prod.precio,
+                            cantidad: 1,
+                            instrucciones: ''
+                        });
+                    }
+                    this.productoSeleccionado = '';
+                },
+                quitarProducto(index) {
+                    this.productosSeleccionados.splice(index, 1);
+                },
+                get total() {
+                    return this.productosSeleccionados.reduce((sum, item) => sum + (Number(item.precio) * Number(item.cantidad || 0)), 0);
+                }
+            }">
             <label class="text-sm font-bold text-stone-900 block mb-2">Seleccionar Productos y Cafés:</label>
+
+            <div class="flex flex-col sm:flex-row gap-2 mb-3">
+                <select x-model="productoSeleccionado" class="flex-1 border border-gray-300 rounded px-3 py-1.5 text-sm">
+                    <option value="">-- Seleccione un producto --</option>
+                    @foreach($productos as $prod)
+                        <option value="{{ $prod->id }}">{{ $prod->nombre }} — S/ {{ number_format($prod->precio, 2) }}</option>
+                    @endforeach
+                </select>
+                <button
+                    type="button"
+                    @click="agregarProducto()"
+                    class="w-full sm:w-auto bg-amber-600 text-white px-4 py-1.5 rounded hover:bg-amber-700 text-sm font-semibold cursor-pointer">
+                    + Agregar
+                </button>
+            </div>
+
             <div class="space-y-2 border border-stone-200 p-3 rounded-lg bg-stone-50">
-                @foreach($productos as $idx => $prod)
+                <template x-if="productosSeleccionados.length === 0">
+                    <p class="text-xs text-stone-500 text-center py-2">No hay productos agregados al pedido.</p>
+                </template>
+
+                <template x-for="(item, index) in productosSeleccionados" :key="item.producto_id">
                     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm py-2 border-b border-stone-200 last:border-b-0">
                         <div class="flex-1">
-                            <span class="font-semibold text-stone-800">{{ $prod->nombre }}</span>
-                            <span class="text-xs text-stone-500 font-mono"> — S/ {{ number_format($prod->precio, 2) }}</span>
+                            <span class="font-semibold text-stone-800" x-text="item.nombre"></span>
+                            <span class="text-xs text-stone-500 font-mono"> — S/ <span x-text="Number(item.precio).toFixed(2)"></span></span>
                         </div>
-                        <input type="hidden" name="productos[{{ $idx }}][producto_id]" value="{{ $prod->id }}">
+                        <input type="hidden" :name="'productos[' + index + '][producto_id]'" :value="item.producto_id">
                         <div class="flex items-center gap-2 w-full sm:w-auto">
-                            <input type="number" name="productos[{{ $idx }}][cantidad]" min="0" value="0" placeholder="Cant." class="w-20 shrink-0 border border-gray-300 rounded px-2 py-1 text-xs text-center"/>
-                            <input type="text" name="productos[{{ $idx }}][instrucciones]" placeholder="Nota (ej. sin azúcar)" class="flex-1 sm:w-44 border border-gray-300 rounded px-2 py-1 text-xs"/>
+                            <input type="number" :name="'productos[' + index + '][cantidad]'" x-model="item.cantidad" min="1" class="w-20 shrink-0 border border-gray-300 rounded px-2 py-1 text-xs text-center"/>
+                            <input type="text" :name="'productos[' + index + '][instrucciones]'" x-model="item.instrucciones" placeholder="Nota (ej. sin azúcar)" class="flex-1 sm:w-44 border border-gray-300 rounded px-2 py-1 text-xs"/>
+                            <button type="button" @click="quitarProducto(index)" class="text-red-600 hover:text-red-800 text-xs font-bold px-2 py-1 cursor-pointer">✕</button>
                         </div>
                     </div>
-                @endforeach
+                </template>
+
+                <div class="pt-2 border-t border-stone-200 flex justify-end text-sm font-bold text-stone-900" x-show="productosSeleccionados.length > 0">
+                    Total: S/ <span class="ml-1" x-text="total.toFixed(2)"></span>
+                </div>
             </div>
         </div>
 

@@ -38,7 +38,7 @@
                 @foreach ($categorias as $categoria)
                 <tr class="border-b border-stone-200 hover:bg-stone-50">
                     <td class="py-2 px-4">{{ $categoria->id }}</td>
-                    <td class="py-2 px-4 text-xl">{{ $categoria->icono ?? '☕' }}</td>
+                    <td class="py-2 px-4 text-xl">{{ $categoria->icono ?? '-' }}</td>
                     <td class="py-2 px-4 font-semibold text-stone-800">{{ $categoria->nombre }}</td>
                     <td class="py-2 px-4 flex justify-center space-x-2">
                         <a href="{{ route('categorias.edit', $categoria->id) }}" class="px-3 py-1 bg-green-600 text-white rounded text-xs font-semibold hover:bg-green-500">

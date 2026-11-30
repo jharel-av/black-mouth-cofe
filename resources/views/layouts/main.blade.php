@@ -27,14 +27,9 @@
             <div>
                 <!-- Logo -->
                 <div class="text-white flex p-4 items-center justify-between gap-3 border-b border-stone-800">
-                    <div class="flex items-center gap-3">
-                        <div class="bg-amber-600 rounded-xl p-2.5 text-xl font-bold flex items-center justify-center">
-                            ☕
-                        </div>
-                        <div>
-                            <div class="font-extrabold text-sm leading-tight text-amber-100">BLACK MOUTH</div>
-                            <small class="text-[10px] text-amber-500 font-semibold tracking-wider uppercase">Academy & Coffee</small>
-                        </div>
+                    <div>
+                        <div class="font-extrabold text-sm leading-tight text-amber-100">BLACK MOUTH</div>
+                        <small class="text-[10px] text-amber-500 font-semibold tracking-wider uppercase">Academy & Coffee</small>
                     </div>
                     <button
                         type="button"
@@ -53,7 +48,7 @@
 
             <!-- Ubicación -->
             <div class="p-4 text-[11px] text-stone-400 border-t border-stone-900">
-                <p class="font-semibold text-amber-400">📍 Plazuela de Burgos</p>
+                <p class="font-semibold text-amber-400">Plazuela de Burgos</p>
                 <p>Chachapoyas, Amazonas</p>
             </div>
         </aside>
@@ -76,8 +71,39 @@
                         Black Mouth Coffee | <span class="font-bold text-base sm:text-lg text-stone-900">@yield('subtitulo')</span>
                     </div>
                 </div>
-                <div>
+                <div class="flex items-center gap-3">
                     @yield('boton-crear')
+
+                    @auth
+                        <div class="relative" x-data="{ open_profile: false }">
+                            <button
+                                type="button"
+                                @click="open_profile = !open_profile"
+                                class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs sm:text-sm font-semibold transition cursor-pointer">
+                                <span class="w-7 h-7 rounded-full bg-amber-600 text-white flex items-center justify-center text-xs font-bold uppercase">
+                                    {{ substr(auth()->user()->name, 0, 2) }}
+                                </span>
+                                <span class="hidden sm:inline">{{ auth()->user()->name }}</span>
+                            </button>
+
+                            <div
+                                x-show="open_profile"
+                                x-cloak
+                                @click.away="open_profile = false"
+                                class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-stone-200 py-1 z-50">
+                                <div class="px-4 py-2 border-b border-stone-100">
+                                    <p class="text-xs font-bold text-stone-900 truncate">{{ auth()->user()->name }}</p>
+                                    <p class="text-[11px] text-stone-500 truncate">{{ auth()->user()->email }}</p>
+                                </div>
+                                <form action="{{ route('logout') }}" method="POST">
+                                    @csrf
+                                    <button type="submit" class="w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-stone-100 font-medium cursor-pointer">
+                                        Cerrar Sesión
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    @endauth
                 </div>
             </header>
 

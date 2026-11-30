@@ -5,7 +5,7 @@
 @section('contenido')
 <div class="space-y-6">
     <div class="bg-white p-6 rounded-lg shadow-sm border border-stone-200">
-        <h1 class="text-2xl font-bold text-stone-900">Bienvenido al Sistema de Black Mouth Coffee ☕</h1>
+        <h1 class="text-2xl font-bold text-stone-900">Bienvenido al Sistema de Black Mouth Coffee</h1>
         <p class="text-stone-600 mt-1 text-sm">Gestión de productos, categorías, mesas y comandas de la cafetería.</p>
     </div>
 

@@ -17,17 +17,17 @@ class DatabaseSeeder extends Seeder
     {
         // 1. Usuarios del Sistema
         User::create([
+            'name' => 'Administrador',
+            'email' => 'admin@example.com',
+            'password' => Hash::make('12345678'),
+            'rol' => 'admin',
+        ]);
+
+        User::create([
             'name' => 'Barista Principal',
             'email' => 'barista@blackmouth.pe',
             'password' => Hash::make('password'),
             'rol' => 'barista',
-        ]);
-
-        User::create([
-            'name' => 'Administración Black Mouth',
-            'email' => 'admin@blackmouth.pe',
-            'password' => Hash::make('password'),
-            'rol' => 'admin',
         ]);
 
         // 2. Mesas de la Cafetería (Plazuela de Burgos)
