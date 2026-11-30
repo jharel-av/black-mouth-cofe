@@ -94,8 +94,8 @@
                 <button
                     type="button"
                     @click="agregarProducto()"
-                    class="w-full sm:w-auto bg-amber-600 text-white px-4 py-1.5 rounded hover:bg-amber-700 text-sm font-semibold cursor-pointer">
-                    + Agregar
+                    class="w-full sm:w-auto bg-amber-600 text-white px-4 py-1.5 rounded hover:bg-amber-700 text-sm font-semibold cursor-pointer inline-flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-plus"></i> Agregar
                 </button>
             </div>
 
@@ -114,7 +114,9 @@
                         <div class="flex items-center gap-2 w-full sm:w-auto">
                             <input type="number" :name="'productos[' + index + '][cantidad]'" x-model="item.cantidad" min="1" class="w-20 shrink-0 border border-gray-300 rounded px-2 py-1 text-xs text-center"/>
                             <input type="text" :name="'productos[' + index + '][instrucciones]'" x-model="item.instrucciones" placeholder="Nota (ej. sin azúcar)" class="flex-1 sm:w-44 border border-gray-300 rounded px-2 py-1 text-xs"/>
-                            <button type="button" @click="quitarProducto(index)" class="text-red-600 hover:text-red-800 text-xs font-bold px-2 py-1 cursor-pointer">✕</button>
+                            <button type="button" @click="quitarProducto(index)" class="bg-red-500 hover:bg-red-600 text-white rounded px-2.5 py-1 text-xs cursor-pointer" title="Quitar producto">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
                         </div>
                     </div>
                 </template>

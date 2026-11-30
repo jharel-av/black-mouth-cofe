@@ -35,7 +35,7 @@ class AuthTest extends TestCase
             'rol' => 'admin',
         ]);
 
-        $response = $this->post(route('login.post'), [
+        $response = $this->post(route('login'), [
             'email' => 'admin@example.com',
             'password' => '12345678',
         ]);
@@ -53,7 +53,7 @@ class AuthTest extends TestCase
             'rol' => 'admin',
         ]);
 
-        $response = $this->post(route('login.post'), [
+        $response = $this->post(route('login'), [
             'email' => 'admin@example.com',
             'password' => 'wrong-password',
         ]);
@@ -68,7 +68,7 @@ class AuthTest extends TestCase
 
         $response = $this->actingAs($user)->post(route('logout'));
 
-        $response->assertRedirect(route('login'));
+        $response->assertRedirect('/');
         $this->assertGuest();
     }
 }
