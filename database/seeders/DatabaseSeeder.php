@@ -16,19 +16,23 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // 1. Usuarios del Sistema
-        User::create([
-            'name' => 'Administrador',
-            'email' => 'admin@example.com',
-            'password' => Hash::make('12345678'),
-            'rol' => 'admin',
-        ]);
+        User::updateOrCreate(
+            ['email' => 'admin@example.com'],
+            [
+                'name' => 'Administrador',
+                'password' => Hash::make('12345678'),
+                'rol' => 'admin',
+            ]
+        );
 
-        User::create([
-            'name' => 'Barista Principal',
-            'email' => 'barista@blackmouth.pe',
-            'password' => Hash::make('password'),
-            'rol' => 'barista',
-        ]);
+        User::updateOrCreate(
+            ['email' => 'barista@blackmouth.pe'],
+            [
+                'name' => 'Barista Principal',
+                'password' => Hash::make('password'),
+                'rol' => 'barista',
+            ]
+        );
 
         // 2. Mesas de la Cafetería (Plazuela de Burgos)
         $m1 = Mesa::create(['numero' => 'Mesa 1', 'capacidad' => 2, 'ubicacion' => 'Terraza Plazuela', 'estado' => 'ocupada']);
