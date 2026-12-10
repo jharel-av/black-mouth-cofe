@@ -57,6 +57,10 @@ class DashboardTest extends TestCase
             'nombre' => 'V60 Geisha',
             'precio' => 14.00,
         ]);
+
+        $indexResponse = $this->get(route('productos.index'));
+        $indexResponse->assertStatus(200);
+        $indexResponse->assertSee('V60 Geisha');
     }
 
     public function test_mesas_crud(): void
